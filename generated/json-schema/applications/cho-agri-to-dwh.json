@@ -12,6 +12,9 @@
     "agent-details": {
       "$ref": "#/definitions/agent-details"
     },
+    "agri-works-impacts": {
+      "$ref": "#/definitions/agri-works-impacts"
+    },
     "applicant-contact": {
       "$ref": "#/definitions/applicant-contact"
     },
@@ -36,9 +39,6 @@
     "cls-q-former-unit-eligib": {
       "$ref": "#/definitions/cls-q-former-unit-eligib"
     },
-    "cls-q-works-impacts": {
-      "$ref": "#/definitions/cls-q-works-impacts"
-    },
     "declaration": {
       "$ref": "#/definitions/declaration"
     },
@@ -56,6 +56,7 @@
   "required": [
     "agent-contact",
     "agent-details",
+    "agri-works-impacts",
     "applicant-contact",
     "applicant-details",
     "checklist",
@@ -64,7 +65,6 @@
     "cls-q-dwelling-limits",
     "cls-q-eligib",
     "cls-q-former-unit-eligib",
-    "cls-q-works-impacts",
     "declaration",
     "site-details",
     "submission-details"
@@ -123,6 +123,31 @@
       },
       "required": []
     },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "string"
+        },
+        "person": {
+          "$ref": "#/definitions/person"
+        },
+        "company": {
+          "type": "string"
+        },
+        "user-role": {
+          "type": "string",
+          "enum": [
+            "agent",
+            "proxy"
+          ]
+        }
+      },
+      "required": [
+        "reference",
+        "person"
+      ]
+    },
     "person": {
       "type": "object",
       "properties": {
@@ -160,31 +185,6 @@
       },
       "required": [
         "address-text"
-      ]
-    },
-    "agent": {
-      "type": "object",
-      "properties": {
-        "reference": {
-          "type": "string"
-        },
-        "person": {
-          "$ref": "#/definitions/person"
-        },
-        "company": {
-          "type": "string"
-        },
-        "user-role": {
-          "type": "string",
-          "enum": [
-            "agent",
-            "proxy"
-          ]
-        }
-      },
-      "required": [
-        "reference",
-        "person"
       ]
     },
     "site-location": {
@@ -242,6 +242,123 @@
         "address-text"
       ]
     },
+    "checklist": {
+      "type": "object",
+      "properties": {
+        "national-req-types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "national-req-types"
+      ]
+    },
+    "cls-q-current-unit-eligib": {
+      "type": "object",
+      "properties": {
+        "cls-q-unit-on-2023-07-24": {
+          "type": "boolean"
+        },
+        "cls-q-unit-10-years": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "not-applicable"
+          ]
+        }
+      },
+      "required": [],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "cls-q-eligib.cls-q-current-agri-unit": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cls-q-unit-on-2023-07-24"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "cls-q-unit-on-2023-07-24"
+            ],
+            "properties": {
+              "cls-q-unit-on-2023-07-24": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cls-q-unit-10-years"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "cls-q-unit-10-years"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "applicant-contact": {
+      "type": "object",
+      "properties": {
+        "applicant-reference": {
+          "type": "string"
+        },
+        "contact-details": {
+          "$ref": "#/definitions/contact-details"
+        }
+      },
+      "required": [
+        "applicant-reference",
+        "contact-details"
+      ]
+    },
+    "agent-contact": {
+      "type": "object",
+      "properties": {
+        "agent-reference": {
+          "type": "string"
+        },
+        "contact-details": {
+          "$ref": "#/definitions/contact-details"
+        }
+      },
+      "required": [
+        "agent-reference",
+        "contact-details"
+      ]
+    },
+    "site-details": {
+      "type": "object",
+      "properties": {
+        "site-locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/site-location"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "site-locations"
+      ]
+    },
     "agent-details": {
       "type": "object",
       "properties": {
@@ -250,6 +367,134 @@
         }
       },
       "required": []
+    },
+    "agri-works-impacts": {
+      "type": "object",
+      "properties": {
+        "proposal-description": {
+          "type": "string"
+        },
+        "natural-light-details": {
+          "type": "string"
+        },
+        "buildings-extended": {
+          "type": "boolean"
+        },
+        "impact-on-amenity": {
+          "type": "string"
+        },
+        "cls-q-building-works-required": {
+          "type": "boolean"
+        },
+        "design-details": {
+          "type": "string"
+        },
+        "transport-impacts": {
+          "type": "string"
+        },
+        "noise-impacts": {
+          "type": "string"
+        },
+        "contamination-risks": {
+          "type": "string"
+        },
+        "flooding-risks": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal-description",
+        "natural-light-details",
+        "buildings-extended",
+        "cls-q-building-works-required",
+        "transport-impacts",
+        "noise-impacts",
+        "contamination-risks",
+        "flooding-risks"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "allOf": [
+              true,
+              {
+                "required": [
+                  "buildings-extended"
+                ],
+                "properties": {
+                  "buildings-extended": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "impact-on-amenity"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "impact-on-amenity"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              true,
+              {
+                "required": [
+                  "cls-q-building-works-required"
+                ],
+                "properties": {
+                  "cls-q-building-works-required": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "design-details"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "design-details"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "cls-q-dwelling-limits": {
+      "type": "object",
+      "properties": {
+        "net-dwellings-increase": {
+          "type": "integer"
+        },
+        "single-dwelling-over-150sqm": {
+          "type": "boolean"
+        },
+        "cls-q-previous-dwellings": {
+          "type": "integer"
+        },
+        "floorspace": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "net-dwellings-increase",
+        "single-dwelling-over-150sqm",
+        "cls-q-previous-dwellings",
+        "floorspace"
+      ]
     },
     "cls-q-former-unit-eligib": {
       "type": "object",
@@ -325,99 +570,38 @@
         }
       ]
     },
-    "cls-q-works-impacts": {
+    "applicant-details": {
       "type": "object",
       "properties": {
-        "proposal-description": {
+        "applicants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/applicant"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "applicants"
+      ]
+    },
+    "declaration": {
+      "type": "object",
+      "properties": {
+        "person-reference": {
           "type": "string"
         },
-        "natural-light-details": {
-          "type": "string"
-        },
-        "buildings-extended": {
+        "declaration-confirmed": {
           "type": "boolean"
         },
-        "impact-on-amenity": {
-          "type": "string"
-        },
-        "cls-q-building-works-required": {
-          "type": "boolean"
-        },
-        "design-details": {
-          "type": "string"
-        },
-        "transport-impacts": {
-          "type": "string"
-        },
-        "noise-impacts": {
-          "type": "string"
-        },
-        "contamination-risks": {
-          "type": "string"
-        },
-        "flooding-risks": {
+        "declaration-date": {
           "type": "string"
         }
       },
       "required": [
-        "proposal-description",
-        "natural-light-details",
-        "buildings-extended",
-        "cls-q-building-works-required",
-        "transport-impacts",
-        "noise-impacts",
-        "contamination-risks",
-        "flooding-risks"
-      ],
-      "allOf": [
-        {
-          "if": {
-            "required": [
-              "buildings-extended"
-            ],
-            "properties": {
-              "buildings-extended": {
-                "const": true
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "impact-on-amenity"
-            ]
-          },
-          "else": {
-            "not": {
-              "required": [
-                "impact-on-amenity"
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "cls-q-building-works-required"
-            ],
-            "properties": {
-              "cls-q-building-works-required": {
-                "const": true
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "design-details"
-            ]
-          },
-          "else": {
-            "not": {
-              "required": [
-                "design-details"
-              ]
-            }
-          }
-        }
+        "person-reference",
+        "declaration-confirmed",
+        "declaration-date"
       ]
     },
     "cls-q-agri-tenancies": {
@@ -491,131 +675,6 @@
         }
       ]
     },
-    "cls-q-dwelling-limits": {
-      "type": "object",
-      "properties": {
-        "net-dwellings-increase": {
-          "type": "integer"
-        },
-        "single-dwelling-over-150sqm": {
-          "type": "boolean"
-        },
-        "cls-q-previous-dwellings": {
-          "type": "integer"
-        },
-        "floorspace": {
-          "type": "number"
-        }
-      },
-      "required": [
-        "net-dwellings-increase",
-        "single-dwelling-over-150sqm",
-        "cls-q-previous-dwellings",
-        "floorspace"
-      ]
-    },
-    "site-details": {
-      "type": "object",
-      "properties": {
-        "site-locations": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/site-location"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "site-locations"
-      ]
-    },
-    "cls-q-current-unit-eligib": {
-      "type": "object",
-      "properties": {
-        "cls-q-unit-on-2023-07-24": {
-          "type": "boolean"
-        },
-        "cls-q-unit-10-years": {
-          "type": "string",
-          "enum": [
-            "yes",
-            "no",
-            "not-applicable"
-          ]
-        }
-      },
-      "required": [],
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "cls-q-eligib.cls-q-current-agri-unit": {
-                "const": true
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "cls-q-unit-on-2023-07-24"
-            ]
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "cls-q-unit-on-2023-07-24"
-            ],
-            "properties": {
-              "cls-q-unit-on-2023-07-24": {
-                "const": false
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "cls-q-unit-10-years"
-            ]
-          },
-          "else": {
-            "not": {
-              "required": [
-                "cls-q-unit-10-years"
-              ]
-            }
-          }
-        }
-      ]
-    },
-    "agent-contact": {
-      "type": "object",
-      "properties": {
-        "agent-reference": {
-          "type": "string"
-        },
-        "contact-details": {
-          "$ref": "#/definitions/contact-details"
-        }
-      },
-      "required": [
-        "agent-reference",
-        "contact-details"
-      ]
-    },
-    "applicant-contact": {
-      "type": "object",
-      "properties": {
-        "applicant-reference": {
-          "type": "string"
-        },
-        "contact-details": {
-          "$ref": "#/definitions/contact-details"
-        }
-      },
-      "required": [
-        "applicant-reference",
-        "contact-details"
-      ]
-    },
     "cls-q-eligib": {
       "type": "object",
       "properties": {
@@ -654,55 +713,6 @@
         "has-suitable-highway-access",
         "cls-q-existing-space-capable",
         "has-location-restriction"
-      ]
-    },
-    "applicant-details": {
-      "type": "object",
-      "properties": {
-        "applicants": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/applicant"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "applicants"
-      ]
-    },
-    "declaration": {
-      "type": "object",
-      "properties": {
-        "person-reference": {
-          "type": "string"
-        },
-        "declaration-confirmed": {
-          "type": "boolean"
-        },
-        "declaration-date": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "person-reference",
-        "declaration-confirmed",
-        "declaration-date"
-      ]
-    },
-    "checklist": {
-      "type": "object",
-      "properties": {
-        "national-req-types": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "national-req-types"
       ]
     },
     "submission-details": {
@@ -1253,25 +1263,6 @@
         "documents"
       ]
     },
-    "fee": {
-      "type": "object",
-      "properties": {
-        "amount": {
-          "type": "number"
-        },
-        "amount-paid": {
-          "type": "number"
-        },
-        "transactions": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1
-        }
-      },
-      "required": []
-    },
     "document": {
       "type": "object",
       "properties": {
@@ -1388,6 +1379,25 @@
       "required": [
         "filename"
       ]
+    },
+    "fee": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "amount-paid": {
+          "type": "number"
+        },
+        "transactions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": []
     }
   }
 }
