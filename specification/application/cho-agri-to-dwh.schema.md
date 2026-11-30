@@ -13,12 +13,12 @@ fields:
     required: true
   - field: additional-data
 modules:
+  - module: agri-works-impacts
   - module: cls-q-agri-tenancies
   - module: cls-q-current-unit-eligib
   - module: cls-q-dwelling-limits
   - module: cls-q-eligib
   - module: cls-q-former-unit-eligib
-  - module: cls-q-works-impacts
 rules:
   - rule: Written confirmations from all relevant landlords and tenants consenting to the change of use must be included in submission-details.documents if cls-q-agri-tenancies.agricultural-tenants and cls-q-agri-tenancies.tenancy-parties-consent are both true.
   - rule: Written confirmations from all relevant landlords and tenants agreeing that the site is no longer required for any agricultural use must be included in submission-details.documents if cls-q-agri-tenancies.cls-q-tenancy-terminated and cls-q-agri-tenancies.cls-q-agri-use-not-required are both true.
