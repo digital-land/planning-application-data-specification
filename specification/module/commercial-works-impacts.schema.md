@@ -50,6 +50,8 @@ fields:
       in:
       - cho-commercial-to-mixed
   required: true
+rules:
+  - rule: A site-specific flood risk assessment in submission-details.documents is required if the site is in Flood Zone 2 or 3 or an area with critical drainage problems.
 notes: Permitted development rights under Schedule 2, Part 3, Class MA (commercial, business and service use to dwellinghouses) and Class G (commercial buildings to mixed use including flats).
 ---
 
