@@ -17,12 +17,12 @@ modules:
   - module: existing-building-premises
   - module: ma-building-eligibility
   - module: ma-proposal-eligibility
-  - module: ma-works-impacts
+  - module: commercial-works-impacts
 rules:
-  - rule: ma-works-impacts.fire-safety-impacts and a fire statement in submission-details.documents are required if the resulting building contains more than one dwellinghouse and is either at least 18 metres high or has at least 7 storeys.
-  - rule: ma-works-impacts.conservation-area-impacts is required if the building is in a conservation area and the change of use affects all or part of the ground floor.
-  - rule: ma-works-impacts.industrial-area-impacts is required if the building is in an area currently used for general or heavy industry, waste management, storage and distribution or a mix of these uses.
-  - rule: ma-works-impacts.local-service-loss-impacts is required if the proposal involves the loss of services provided by a registered nursery or health centre.
+  - rule: commercial-works-impacts.fire-safety-impacts and a fire statement in submission-details.documents are required if the resulting building contains more than one dwellinghouse and is either at least 18 metres high or has at least 7 storeys.
+  - rule: commercial-works-impacts.conservation-area-impacts is required if the building is in a conservation area and the change of use affects all or part of the ground floor.
+  - rule: commercial-works-impacts.industrial-area-impacts is required if the building is in an area currently used for general or heavy industry, waste management, storage and distribution or a mix of these uses.
+  - rule: commercial-works-impacts.local-service-loss-impacts is required if the proposal involves the loss of services provided by a registered nursery or health centre.
   - rule: A site-specific flood risk assessment in submission-details.documents is required if the site is in Flood Zone 2 or 3 or an area with critical drainage problems.
   - rule: Written confirmations of consent from all relevant parties must be included in submission-details.documents if agricultural-tenancy-consent.agricultural-tenants and agricultural-tenancy-consent.tenancy-parties-consent are both true.
 allow-additional-properties: false
