@@ -13,12 +13,20 @@ fields:
       - hh
       - lbc
       - outline
+      - pa-col-fac-shop
       - pa-roof-solar-nondom
       - reserved-matters
       - technical-details-consent
   description: A description of the development, works, change of use or reserved
     matters for which approval is sought
   name: Proposal description
+  required: true
+- field: proposal-building-operations-description
+  description: Details of any building operations required for the proposed development.
+  applies-if:
+    application-type:
+      in:
+      - pa-col-fac-shop
   required: true
 - field: reserved-matters
   applies-if:
