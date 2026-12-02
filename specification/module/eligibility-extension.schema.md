@@ -5,7 +5,8 @@ entry-date: 2025-07-10
 fields:
 - field: is-single-storey-extension
   required: true
-- field: is-extension-height-over-4m
+- field: height-over-4m
+  description: Will the extension exceed 4 metres in height?
   required: true
 - field: is-dwelling-detached
   required: true
@@ -25,7 +26,7 @@ rules:
 - description: Application cannot proceed if extension is not single storey
   rule: if is-single-storey-extension == false then application is ineligible
 - description: Application cannot proceed if extension exceeds 4 metres in height
-  rule: if is-extension-height-over-4m == true then application is ineligible
+  rule: if height-over-4m == true then application is ineligible
 - description: Application cannot proceed if dwelling is within restricted areas
   rule: if is-within-site-constraints == true then application is ineligible
 - description: site-constraints is required when is-within-site-constraints is true
