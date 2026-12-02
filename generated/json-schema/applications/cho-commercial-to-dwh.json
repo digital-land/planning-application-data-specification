@@ -24,6 +24,9 @@
     "checklist": {
       "$ref": "#/definitions/checklist"
     },
+    "commercial-works-impacts": {
+      "$ref": "#/definitions/commercial-works-impacts"
+    },
     "declaration": {
       "$ref": "#/definitions/declaration"
     },
@@ -35,9 +38,6 @@
     },
     "ma-proposal-eligibility": {
       "$ref": "#/definitions/ma-proposal-eligibility"
-    },
-    "ma-works-impacts": {
-      "$ref": "#/definitions/ma-works-impacts"
     },
     "site-details": {
       "$ref": "#/definitions/site-details"
@@ -57,15 +57,67 @@
     "applicant-contact",
     "applicant-details",
     "checklist",
+    "commercial-works-impacts",
     "declaration",
     "existing-building-premises",
     "ma-building-eligibility",
     "ma-proposal-eligibility",
-    "ma-works-impacts",
     "site-details",
     "submission-details"
   ],
   "definitions": {
+    "contact-details": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "phone-numbers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/phone-number"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "email",
+        "phone-numbers"
+      ]
+    },
+    "phone-number": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "string"
+        },
+        "contact-priority": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary"
+          ]
+        }
+      },
+      "required": []
+    },
+    "contact-address": {
+      "type": "object",
+      "properties": {
+        "address-text": {
+          "type": "string"
+        },
+        "postcode": {
+          "type": "string"
+        },
+        "uprn": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "address-text"
+      ]
+    },
     "applicant": {
       "type": "object",
       "properties": {
@@ -77,6 +129,53 @@
         },
         "company": {
           "type": "string"
+        }
+      },
+      "required": [
+        "reference",
+        "person"
+      ]
+    },
+    "person": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "first-name": {
+          "type": "string"
+        },
+        "last-name": {
+          "type": "string"
+        },
+        "contact-address": {
+          "$ref": "#/definitions/contact-address"
+        }
+      },
+      "required": [
+        "first-name",
+        "last-name",
+        "contact-address"
+      ]
+    },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "string"
+        },
+        "person": {
+          "$ref": "#/definitions/person"
+        },
+        "company": {
+          "type": "string"
+        },
+        "user-role": {
+          "type": "string",
+          "enum": [
+            "agent",
+            "proxy"
+          ]
         }
       },
       "required": [
@@ -122,41 +221,6 @@
         "site-address"
       ]
     },
-    "contact-details": {
-      "type": "object",
-      "properties": {
-        "email": {
-          "type": "string"
-        },
-        "phone-numbers": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/phone-number"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "email",
-        "phone-numbers"
-      ]
-    },
-    "phone-number": {
-      "type": "object",
-      "properties": {
-        "number": {
-          "type": "string"
-        },
-        "contact-priority": {
-          "type": "string",
-          "enum": [
-            "primary",
-            "secondary"
-          ]
-        }
-      },
-      "required": []
-    },
     "site-address": {
       "type": "object",
       "properties": {
@@ -185,69 +249,29 @@
         "address-text"
       ]
     },
-    "contact-address": {
+    "agent-contact": {
       "type": "object",
       "properties": {
-        "address-text": {
+        "agent-reference": {
           "type": "string"
         },
-        "postcode": {
-          "type": "string"
-        },
-        "uprn": {
-          "type": "string"
+        "contact-details": {
+          "$ref": "#/definitions/contact-details"
         }
       },
       "required": [
-        "address-text"
+        "agent-reference",
+        "contact-details"
       ]
     },
-    "agent": {
+    "agent-details": {
       "type": "object",
       "properties": {
-        "reference": {
-          "type": "string"
-        },
-        "person": {
-          "$ref": "#/definitions/person"
-        },
-        "company": {
-          "type": "string"
-        },
-        "user-role": {
-          "type": "string",
-          "enum": [
-            "agent",
-            "proxy"
-          ]
+        "agent": {
+          "$ref": "#/definitions/agent"
         }
       },
-      "required": [
-        "reference",
-        "person"
-      ]
-    },
-    "person": {
-      "type": "object",
-      "properties": {
-        "title": {
-          "type": "string"
-        },
-        "first-name": {
-          "type": "string"
-        },
-        "last-name": {
-          "type": "string"
-        },
-        "contact-address": {
-          "$ref": "#/definitions/contact-address"
-        }
-      },
-      "required": [
-        "first-name",
-        "last-name",
-        "contact-address"
-      ]
+      "required": []
     },
     "checklist": {
       "type": "object",
@@ -262,6 +286,55 @@
       },
       "required": [
         "national-req-types"
+      ]
+    },
+    "site-details": {
+      "type": "object",
+      "properties": {
+        "site-locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/site-location"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "site-locations"
+      ]
+    },
+    "declaration": {
+      "type": "object",
+      "properties": {
+        "person-reference": {
+          "type": "string"
+        },
+        "declaration-confirmed": {
+          "type": "boolean"
+        },
+        "declaration-date": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "person-reference",
+        "declaration-confirmed",
+        "declaration-date"
+      ]
+    },
+    "applicant-contact": {
+      "type": "object",
+      "properties": {
+        "applicant-reference": {
+          "type": "string"
+        },
+        "contact-details": {
+          "$ref": "#/definitions/contact-details"
+        }
+      },
+      "required": [
+        "applicant-reference",
+        "contact-details"
       ]
     },
     "agricultural-tenancy-consent": {
@@ -305,59 +378,91 @@
         "has-location-restriction"
       ]
     },
-    "applicant-contact": {
+    "commercial-works-impacts": {
       "type": "object",
       "properties": {
-        "applicant-reference": {
+        "proposal-description": {
           "type": "string"
         },
-        "contact-details": {
-          "$ref": "#/definitions/contact-details"
+        "natural-light-details": {
+          "type": "string"
+        },
+        "net-dwellings-increase": {
+          "type": "integer"
+        },
+        "transport-impacts": {
+          "type": "string"
+        },
+        "contamination-risks": {
+          "type": "string"
+        },
+        "flooding-risks": {
+          "type": "string"
+        },
+        "commercial-noise-impacts": {
+          "type": "string"
+        },
+        "fire-safety-impacts": {
+          "type": "string"
+        },
+        "conservation-area-impacts": {
+          "type": "string"
+        },
+        "industrial-area-impacts": {
+          "type": "string"
+        },
+        "local-service-loss-impacts": {
+          "type": "string"
         }
       },
       "required": [
-        "applicant-reference",
-        "contact-details"
+        "proposal-description",
+        "natural-light-details",
+        "net-dwellings-increase",
+        "transport-impacts",
+        "contamination-risks",
+        "flooding-risks",
+        "commercial-noise-impacts"
       ]
     },
-    "agent-contact": {
+    "ma-proposal-eligibility": {
       "type": "object",
       "properties": {
-        "agent-reference": {
-          "type": "string"
+        "article-4-restriction": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "not-applicable"
+          ]
         },
-        "contact-details": {
-          "$ref": "#/definitions/contact-details"
+        "meets-space-standard": {
+          "type": "boolean"
+        },
+        "dwellinghouse-use": {
+          "type": "boolean"
         }
       },
       "required": [
-        "agent-reference",
-        "contact-details"
+        "article-4-restriction",
+        "meets-space-standard",
+        "dwellinghouse-use"
       ]
     },
-    "site-details": {
+    "applicant-details": {
       "type": "object",
       "properties": {
-        "site-locations": {
+        "applicants": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/site-location"
+            "$ref": "#/definitions/applicant"
           },
           "minItems": 1
         }
       },
       "required": [
-        "site-locations"
+        "applicants"
       ]
-    },
-    "agent-details": {
-      "type": "object",
-      "properties": {
-        "agent": {
-          "$ref": "#/definitions/agent"
-        }
-      },
-      "required": []
     },
     "existing-building-premises": {
       "type": "object",
@@ -467,111 +572,6 @@
             ]
           }
         }
-      ]
-    },
-    "ma-proposal-eligibility": {
-      "type": "object",
-      "properties": {
-        "article-4-restriction": {
-          "type": "string",
-          "enum": [
-            "yes",
-            "no",
-            "not-applicable"
-          ]
-        },
-        "meets-space-standard": {
-          "type": "boolean"
-        },
-        "dwellinghouse-use": {
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "article-4-restriction",
-        "meets-space-standard",
-        "dwellinghouse-use"
-      ]
-    },
-    "applicant-details": {
-      "type": "object",
-      "properties": {
-        "applicants": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/applicant"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "applicants"
-      ]
-    },
-    "declaration": {
-      "type": "object",
-      "properties": {
-        "person-reference": {
-          "type": "string"
-        },
-        "declaration-confirmed": {
-          "type": "boolean"
-        },
-        "declaration-date": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "person-reference",
-        "declaration-confirmed",
-        "declaration-date"
-      ]
-    },
-    "ma-works-impacts": {
-      "type": "object",
-      "properties": {
-        "proposal-description": {
-          "type": "string"
-        },
-        "natural-light-details": {
-          "type": "string"
-        },
-        "net-dwellings-increase": {
-          "type": "integer"
-        },
-        "transport-impacts": {
-          "type": "string"
-        },
-        "contamination-risks": {
-          "type": "string"
-        },
-        "flooding-risks": {
-          "type": "string"
-        },
-        "commercial-noise-impacts": {
-          "type": "string"
-        },
-        "fire-safety-impacts": {
-          "type": "string"
-        },
-        "conservation-area-impacts": {
-          "type": "string"
-        },
-        "industrial-area-impacts": {
-          "type": "string"
-        },
-        "local-service-loss-impacts": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "proposal-description",
-        "natural-light-details",
-        "net-dwellings-increase",
-        "transport-impacts",
-        "contamination-risks",
-        "flooding-risks",
-        "commercial-noise-impacts"
       ]
     },
     "submission-details": {
@@ -1122,25 +1122,6 @@
         "documents"
       ]
     },
-    "fee": {
-      "type": "object",
-      "properties": {
-        "amount": {
-          "type": "number"
-        },
-        "amount-paid": {
-          "type": "number"
-        },
-        "transactions": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1
-        }
-      },
-      "required": []
-    },
     "document": {
       "type": "object",
       "properties": {
@@ -1257,6 +1238,25 @@
       "required": [
         "filename"
       ]
+    },
+    "fee": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "amount-paid": {
+          "type": "number"
+        },
+        "transactions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": []
     }
   }
 }
