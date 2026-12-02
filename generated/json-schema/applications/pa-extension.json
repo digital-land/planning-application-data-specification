@@ -58,6 +58,42 @@
     "submission-details"
   ],
   "definitions": {
+    "contact-address": {
+      "type": "object",
+      "properties": {
+        "address-text": {
+          "type": "string"
+        },
+        "postcode": {
+          "type": "string"
+        },
+        "uprn": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "address-text"
+      ]
+    },
+    "contact-details": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "phone-numbers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/phone-number"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "email",
+        "phone-numbers"
+      ]
+    },
     "applicant": {
       "type": "object",
       "properties": {
@@ -74,23 +110,6 @@
       "required": [
         "reference",
         "person"
-      ]
-    },
-    "contact-address": {
-      "type": "object",
-      "properties": {
-        "address-text": {
-          "type": "string"
-        },
-        "postcode": {
-          "type": "string"
-        },
-        "uprn": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "address-text"
       ]
     },
     "person": {
@@ -114,6 +133,22 @@
         "last-name",
         "contact-address"
       ]
+    },
+    "phone-number": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "string"
+        },
+        "contact-priority": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary"
+          ]
+        }
+      },
+      "required": []
     },
     "agent": {
       "type": "object",
@@ -195,40 +230,102 @@
         "address-text"
       ]
     },
-    "contact-details": {
+    "declaration": {
       "type": "object",
       "properties": {
-        "email": {
+        "person-reference": {
           "type": "string"
         },
-        "phone-numbers": {
+        "declaration-confirmed": {
+          "type": "boolean"
+        },
+        "declaration-date": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "person-reference",
+        "declaration-confirmed",
+        "declaration-date"
+      ]
+    },
+    "applicant-contact": {
+      "type": "object",
+      "properties": {
+        "applicant-reference": {
+          "type": "string"
+        },
+        "contact-details": {
+          "$ref": "#/definitions/contact-details"
+        }
+      },
+      "required": [
+        "applicant-reference",
+        "contact-details"
+      ]
+    },
+    "eligibility-extension": {
+      "type": "object",
+      "properties": {
+        "is-single-storey-extension": {
+          "type": "boolean"
+        },
+        "height-over-4m": {
+          "type": "boolean"
+        },
+        "is-dwelling-detached": {
+          "type": "boolean"
+        },
+        "is-extension-beyond-rear-wall": {
+          "type": "boolean"
+        },
+        "extension-length": {
+          "type": "number"
+        },
+        "is-within-site-constraints": {
+          "type": "boolean"
+        },
+        "site-constraints": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/phone-number"
+            "type": "string",
+            "enum": [
+              "world-heritage-site",
+              "national-park",
+              "area-outstanding-natural-beauty",
+              "site-special-scientific-interest",
+              "national-nature-reserve",
+              "conservation-area",
+              "special-area-conservation",
+              "special-protection-area",
+              "green-belt",
+              "secretary-specified-area",
+              "the-broads"
+            ]
           },
           "minItems": 1
         }
       },
       "required": [
-        "email",
-        "phone-numbers"
-      ]
-    },
-    "phone-number": {
-      "type": "object",
-      "properties": {
-        "number": {
-          "type": "string"
-        },
-        "contact-priority": {
-          "type": "string",
-          "enum": [
-            "primary",
-            "secondary"
-          ]
+        "is-single-storey-extension",
+        "height-over-4m",
+        "is-dwelling-detached",
+        "is-extension-beyond-rear-wall",
+        "extension-length",
+        "is-within-site-constraints"
+      ],
+      "if": {
+        "properties": {
+          "is-within-site-constraints": {
+            "const": true
+          }
         }
       },
-      "required": []
+      "then": {
+        "required": [
+          "site-constraints"
+        ]
+      }
     },
     "agent-contact": {
       "type": "object",
@@ -268,64 +365,6 @@
         "eaves-height"
       ]
     },
-    "agent-details": {
-      "type": "object",
-      "properties": {
-        "agent": {
-          "$ref": "#/definitions/agent"
-        }
-      },
-      "required": []
-    },
-    "checklist": {
-      "type": "object",
-      "properties": {
-        "national-req-types": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "national-req-types"
-      ]
-    },
-    "site-details": {
-      "type": "object",
-      "properties": {
-        "site-locations": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/site-location"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "site-locations"
-      ]
-    },
-    "declaration": {
-      "type": "object",
-      "properties": {
-        "person-reference": {
-          "type": "string"
-        },
-        "declaration-confirmed": {
-          "type": "boolean"
-        },
-        "declaration-date": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "person-reference",
-        "declaration-confirmed",
-        "declaration-date"
-      ]
-    },
     "adj-premises": {
       "type": "object",
       "properties": {
@@ -340,69 +379,6 @@
       "required": [
         "addresses"
       ]
-    },
-    "eligibility-extension": {
-      "type": "object",
-      "properties": {
-        "is-single-storey-extension": {
-          "type": "boolean"
-        },
-        "is-extension-height-over-4m": {
-          "type": "boolean"
-        },
-        "is-dwelling-detached": {
-          "type": "boolean"
-        },
-        "is-extension-beyond-rear-wall": {
-          "type": "boolean"
-        },
-        "extension-length": {
-          "type": "number"
-        },
-        "is-within-site-constraints": {
-          "type": "boolean"
-        },
-        "site-constraints": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "enum": [
-              "world-heritage-site",
-              "national-park",
-              "area-outstanding-natural-beauty",
-              "site-special-scientific-interest",
-              "national-nature-reserve",
-              "conservation-area",
-              "special-area-conservation",
-              "special-protection-area",
-              "green-belt",
-              "secretary-specified-area",
-              "the-broads"
-            ]
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "is-single-storey-extension",
-        "is-extension-height-over-4m",
-        "is-dwelling-detached",
-        "is-extension-beyond-rear-wall",
-        "extension-length",
-        "is-within-site-constraints"
-      ],
-      "if": {
-        "properties": {
-          "is-within-site-constraints": {
-            "const": true
-          }
-        }
-      },
-      "then": {
-        "required": [
-          "site-constraints"
-        ]
-      }
     },
     "applicant-details": {
       "type": "object",
@@ -419,19 +395,43 @@
         "applicants"
       ]
     },
-    "applicant-contact": {
+    "checklist": {
       "type": "object",
       "properties": {
-        "applicant-reference": {
-          "type": "string"
-        },
-        "contact-details": {
-          "$ref": "#/definitions/contact-details"
+        "national-req-types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
         }
       },
       "required": [
-        "applicant-reference",
-        "contact-details"
+        "national-req-types"
+      ]
+    },
+    "agent-details": {
+      "type": "object",
+      "properties": {
+        "agent": {
+          "$ref": "#/definitions/agent"
+        }
+      },
+      "required": []
+    },
+    "site-details": {
+      "type": "object",
+      "properties": {
+        "site-locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/site-location"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "site-locations"
       ]
     },
     "submission-details": {
