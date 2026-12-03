@@ -9,10 +9,6 @@ start-date: ''
 end-date: ''
 legislation:
   - https://www.legislation.gov.uk/uksi/2015/596/schedule/2/part/7
-fields:
-  - field: submission-details
-    required: true
-  - field: additional-data
 modules:
   - module: cls-c-eligib
   - module: proposal-details

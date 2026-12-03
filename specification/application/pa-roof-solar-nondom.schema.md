@@ -9,10 +9,6 @@ start-date: ''
 end-date: ''
 legislation:
   - https://www.legislation.gov.uk/uksi/2015/596/schedule/2/part/14
-fields:
-  - field: submission-details
-    required: true
-  - field: additional-data
 modules:
   - module: cls-j-eligib
   - module: proposal-details

@@ -1,6 +1,8 @@
 from datetime import date
 from pathlib import Path
 
+from planning_application_specification.applications import resolve_application_fields
+
 from csv_helpers import read_csv, read_csv_with_headers
 from integrity_checks.utils import (
     field_usage_requirement_errors,
@@ -296,6 +298,48 @@ def check_application_field_present(applications, fields):
     return not has_errors
 
 
+def check_application_field_duplicates(applications):
+    """Reject local duplicates and unchanged repetitions of inherited fields."""
+    has_errors = False
+
+    for app_name, application in applications.items():
+        # Resolve the same inheritance graph without this application's local
+        # fields, preserving parent precedence and ancestor provenance.
+        inherited_applications = {
+            **applications,
+            app_name: {**application, "fields": []},
+        }
+        inherited_fields = {
+            item.definition["field"]: item
+            for item in resolve_application_fields(app_name, inherited_applications)
+        }
+        seen = set()
+        for entry in application.get("fields", []) or []:
+            field_name = entry.get("field")
+            if not field_name:
+                continue
+            if field_name in seen:
+                print_error(
+                    "application",
+                    app_name,
+                    f"duplicate field '{field_name}' in local fields list",
+                )
+                has_errors = True
+            seen.add(field_name)
+
+            inherited = inherited_fields.get(field_name)
+            if inherited is not None and entry == inherited.definition:
+                print_error(
+                    "application",
+                    app_name,
+                    f"field '{field_name}' repeats the unchanged entry inherited "
+                    f"from '{inherited.inherited_from}'; remove the local declaration",
+                )
+                has_errors = True
+
+    return not has_errors
+
+
 def check_modules_attr_present(applications):
     """
     Check rule 3: each application schema must have a modules attr
@@ -361,6 +405,7 @@ def check_all(applications, fields, modules):
     checks_with_args = [
         (check_application_names, [applications]),
         (check_application_field_present, [applications, fields]),
+        (check_application_field_duplicates, [applications]),
         (check_modules_attr_present, [applications]),
         (check_module_references_exist, [applications, modules]),
         (check_field_requirement_attributes, [applications]),
