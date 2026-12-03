@@ -54,6 +54,25 @@
     "submission-details"
   ],
   "definitions": {
+    "contact-details": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "phone-numbers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/phone-number"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "email",
+        "phone-numbers"
+      ]
+    },
     "applicant": {
       "type": "object",
       "properties": {
@@ -93,6 +112,39 @@
         "last-name",
         "contact-address"
       ]
+    },
+    "contact-address": {
+      "type": "object",
+      "properties": {
+        "address-text": {
+          "type": "string"
+        },
+        "postcode": {
+          "type": "string"
+        },
+        "uprn": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "address-text"
+      ]
+    },
+    "phone-number": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "string"
+        },
+        "contact-priority": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary"
+          ]
+        }
+      },
+      "required": []
     },
     "agent": {
       "type": "object",
@@ -174,57 +226,62 @@
         "address-text"
       ]
     },
-    "contact-address": {
+    "declaration": {
       "type": "object",
       "properties": {
-        "address-text": {
+        "person-reference": {
           "type": "string"
         },
-        "postcode": {
-          "type": "string"
+        "declaration-confirmed": {
+          "type": "boolean"
         },
-        "uprn": {
+        "declaration-date": {
           "type": "string"
         }
       },
       "required": [
-        "address-text"
+        "person-reference",
+        "declaration-confirmed",
+        "declaration-date"
       ]
     },
-    "contact-details": {
+    "cls-j-eligib": {
       "type": "object",
       "properties": {
-        "email": {
-          "type": "string"
+        "roof-pv-exceeds-proj": {
+          "type": "boolean"
         },
-        "phone-numbers": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/phone-number"
-          },
-          "minItems": 1
+        "roof-pv-within-edge": {
+          "type": "boolean"
+        },
+        "roof-pv-less-50kw": {
+          "type": "boolean"
+        },
+        "has-location-restriction": {
+          "type": "boolean"
         }
       },
       "required": [
-        "email",
-        "phone-numbers"
+        "roof-pv-exceeds-proj",
+        "roof-pv-within-edge",
+        "roof-pv-less-50kw",
+        "has-location-restriction"
       ]
     },
-    "phone-number": {
+    "applicant-contact": {
       "type": "object",
       "properties": {
-        "number": {
+        "applicant-reference": {
           "type": "string"
         },
-        "contact-priority": {
-          "type": "string",
-          "enum": [
-            "primary",
-            "secondary"
-          ]
+        "contact-details": {
+          "$ref": "#/definitions/contact-details"
         }
       },
-      "required": []
+      "required": [
+        "applicant-reference",
+        "contact-details"
+      ]
     },
     "agent-contact": {
       "type": "object",
@@ -250,6 +307,21 @@
       },
       "required": []
     },
+    "applicant-details": {
+      "type": "object",
+      "properties": {
+        "applicants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/applicant"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "applicants"
+      ]
+    },
     "checklist": {
       "type": "object",
       "properties": {
@@ -263,29 +335,6 @@
       },
       "required": [
         "national-req-types"
-      ]
-    },
-    "cls-j-eligib": {
-      "type": "object",
-      "properties": {
-        "roof-pv-exceeds-proj": {
-          "type": "boolean"
-        },
-        "roof-pv-within-edge": {
-          "type": "boolean"
-        },
-        "roof-pv-less-50kw": {
-          "type": "boolean"
-        },
-        "has-location-restriction": {
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "roof-pv-exceeds-proj",
-        "roof-pv-within-edge",
-        "roof-pv-less-50kw",
-        "has-location-restriction"
       ]
     },
     "site-details": {
@@ -312,55 +361,6 @@
       },
       "required": [
         "description"
-      ]
-    },
-    "applicant-details": {
-      "type": "object",
-      "properties": {
-        "applicants": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/applicant"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "applicants"
-      ]
-    },
-    "declaration": {
-      "type": "object",
-      "properties": {
-        "person-reference": {
-          "type": "string"
-        },
-        "declaration-confirmed": {
-          "type": "boolean"
-        },
-        "declaration-date": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "person-reference",
-        "declaration-confirmed",
-        "declaration-date"
-      ]
-    },
-    "applicant-contact": {
-      "type": "object",
-      "properties": {
-        "applicant-reference": {
-          "type": "string"
-        },
-        "contact-details": {
-          "$ref": "#/definitions/contact-details"
-        }
-      },
-      "required": [
-        "applicant-reference",
-        "contact-details"
       ]
     },
     "submission-details": {
@@ -911,6 +911,25 @@
         "documents"
       ]
     },
+    "fee": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "amount-paid": {
+          "type": "number"
+        },
+        "transactions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": []
+    },
     "document": {
       "type": "object",
       "properties": {
@@ -1027,25 +1046,6 @@
       "required": [
         "filename"
       ]
-    },
-    "fee": {
-      "type": "object",
-      "properties": {
-        "amount": {
-          "type": "number"
-        },
-        "amount-paid": {
-          "type": "number"
-        },
-        "transactions": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1
-        }
-      },
-      "required": []
     }
   }
 }
