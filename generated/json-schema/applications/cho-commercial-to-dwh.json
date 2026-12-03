@@ -66,32 +66,29 @@
     "submission-details"
   ],
   "definitions": {
-    "contact-address": {
-      "type": "object",
-      "properties": {
-        "address-text": {
-          "type": "string"
-        },
-        "postcode": {
-          "type": "string"
-        },
-        "uprn": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "address-text"
-      ]
-    },
-    "supporting-document": {
+    "agent": {
       "type": "object",
       "properties": {
         "reference": {
           "type": "string"
+        },
+        "person": {
+          "$ref": "#/definitions/person"
+        },
+        "company": {
+          "type": "string"
+        },
+        "user-role": {
+          "type": "string",
+          "enum": [
+            "agent",
+            "proxy"
+          ]
         }
       },
       "required": [
-        "reference"
+        "reference",
+        "person"
       ]
     },
     "contact-details": {
@@ -112,6 +109,22 @@
         "email",
         "phone-numbers"
       ]
+    },
+    "phone-number": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "string"
+        },
+        "contact-priority": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary"
+          ]
+        }
+      },
+      "required": []
     },
     "applicant": {
       "type": "object",
@@ -153,45 +166,32 @@
         "contact-address"
       ]
     },
-    "phone-number": {
+    "contact-address": {
       "type": "object",
       "properties": {
-        "number": {
+        "address-text": {
           "type": "string"
         },
-        "contact-priority": {
-          "type": "string",
-          "enum": [
-            "primary",
-            "secondary"
-          ]
+        "postcode": {
+          "type": "string"
+        },
+        "uprn": {
+          "type": "string"
         }
       },
-      "required": []
+      "required": [
+        "address-text"
+      ]
     },
-    "agent": {
+    "supporting-document": {
       "type": "object",
       "properties": {
         "reference": {
           "type": "string"
-        },
-        "person": {
-          "$ref": "#/definitions/person"
-        },
-        "company": {
-          "type": "string"
-        },
-        "user-role": {
-          "type": "string",
-          "enum": [
-            "agent",
-            "proxy"
-          ]
         }
       },
       "required": [
-        "reference",
-        "person"
+        "reference"
       ]
     },
     "site-location": {
@@ -249,55 +249,6 @@
         "address-text"
       ]
     },
-    "declaration": {
-      "type": "object",
-      "properties": {
-        "person-reference": {
-          "type": "string"
-        },
-        "declaration-confirmed": {
-          "type": "boolean"
-        },
-        "declaration-date": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "person-reference",
-        "declaration-confirmed",
-        "declaration-date"
-      ]
-    },
-    "applicant-contact": {
-      "type": "object",
-      "properties": {
-        "applicant-reference": {
-          "type": "string"
-        },
-        "contact-details": {
-          "$ref": "#/definitions/contact-details"
-        }
-      },
-      "required": [
-        "applicant-reference",
-        "contact-details"
-      ]
-    },
-    "agent-contact": {
-      "type": "object",
-      "properties": {
-        "agent-reference": {
-          "type": "string"
-        },
-        "contact-details": {
-          "$ref": "#/definitions/contact-details"
-        }
-      },
-      "required": [
-        "agent-reference",
-        "contact-details"
-      ]
-    },
     "agricultural-tenancy-consent": {
       "type": "object",
       "properties": {
@@ -324,38 +275,69 @@
         ]
       }
     },
-    "ma-proposal-eligibility": {
+    "applicant-details": {
       "type": "object",
       "properties": {
-        "article-4-restriction": {
-          "type": "string",
-          "enum": [
-            "yes",
-            "no",
-            "not-applicable"
-          ]
+        "applicants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/applicant"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "applicants"
+      ]
+    },
+    "checklist": {
+      "type": "object",
+      "properties": {
+        "national-req-types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "national-req-types"
+      ]
+    },
+    "declaration": {
+      "type": "object",
+      "properties": {
+        "person-reference": {
+          "type": "string"
         },
-        "meets-space-standard": {
+        "declaration-confirmed": {
           "type": "boolean"
         },
-        "dwellinghouse-use": {
+        "declaration-date": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "person-reference",
+        "declaration-confirmed",
+        "declaration-date"
+      ]
+    },
+    "ma-building-eligibility": {
+      "type": "object",
+      "properties": {
+        "use-two-years-plus": {
+          "type": "boolean"
+        },
+        "has-location-restriction": {
           "type": "boolean"
         }
       },
       "required": [
-        "article-4-restriction",
-        "meets-space-standard",
-        "dwellinghouse-use"
+        "use-two-years-plus",
+        "has-location-restriction"
       ]
-    },
-    "agent-details": {
-      "type": "object",
-      "properties": {
-        "agent": {
-          "$ref": "#/definitions/agent"
-        }
-      },
-      "required": []
     },
     "existing-building-premises": {
       "type": "object",
@@ -467,6 +449,36 @@
         }
       ]
     },
+    "applicant-contact": {
+      "type": "object",
+      "properties": {
+        "applicant-reference": {
+          "type": "string"
+        },
+        "contact-details": {
+          "$ref": "#/definitions/contact-details"
+        }
+      },
+      "required": [
+        "applicant-reference",
+        "contact-details"
+      ]
+    },
+    "site-details": {
+      "type": "object",
+      "properties": {
+        "site-locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/site-location"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "site-locations"
+      ]
+    },
     "commercial-works-impacts": {
       "type": "object",
       "properties": {
@@ -514,65 +526,53 @@
         "commercial-noise-impacts"
       ]
     },
-    "applicant-details": {
+    "ma-proposal-eligibility": {
       "type": "object",
       "properties": {
-        "applicants": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/applicant"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "applicants"
-      ]
-    },
-    "ma-building-eligibility": {
-      "type": "object",
-      "properties": {
-        "use-two-years-plus": {
+        "article-4-restriction": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "not-applicable"
+          ]
+        },
+        "meets-space-standard": {
           "type": "boolean"
         },
-        "has-location-restriction": {
+        "dwellinghouse-use": {
           "type": "boolean"
         }
       },
       "required": [
-        "use-two-years-plus",
-        "has-location-restriction"
+        "article-4-restriction",
+        "meets-space-standard",
+        "dwellinghouse-use"
       ]
     },
-    "checklist": {
+    "agent-contact": {
       "type": "object",
       "properties": {
-        "national-req-types": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1
+        "agent-reference": {
+          "type": "string"
+        },
+        "contact-details": {
+          "$ref": "#/definitions/contact-details"
         }
       },
       "required": [
-        "national-req-types"
+        "agent-reference",
+        "contact-details"
       ]
     },
-    "site-details": {
+    "agent-details": {
       "type": "object",
       "properties": {
-        "site-locations": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/site-location"
-          },
-          "minItems": 1
+        "agent": {
+          "$ref": "#/definitions/agent"
         }
       },
-      "required": [
-        "site-locations"
-      ]
+      "required": []
     },
     "submission-details": {
       "type": "object",

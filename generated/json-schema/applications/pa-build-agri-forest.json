@@ -54,7 +54,7 @@
     "submission-details"
   ],
   "definitions": {
-    "applicant": {
+    "agent": {
       "type": "object",
       "properties": {
         "reference": {
@@ -65,12 +65,54 @@
         },
         "company": {
           "type": "string"
+        },
+        "user-role": {
+          "type": "string",
+          "enum": [
+            "agent",
+            "proxy"
+          ]
         }
       },
       "required": [
         "reference",
         "person"
       ]
+    },
+    "contact-details": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "phone-numbers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/phone-number"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "email",
+        "phone-numbers"
+      ]
+    },
+    "phone-number": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "string"
+        },
+        "contact-priority": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary"
+          ]
+        }
+      },
+      "required": []
     },
     "person": {
       "type": "object",
@@ -92,33 +134,6 @@
         "first-name",
         "last-name",
         "contact-address"
-      ]
-    },
-    "site-location": {
-      "type": "object",
-      "properties": {
-        "geometry": {
-          "type": "string"
-        },
-        "site-address": {
-          "$ref": "#/definitions/site-address"
-        },
-        "easting": {
-          "type": "number"
-        },
-        "northing": {
-          "type": "number"
-        },
-        "latitude": {
-          "type": "string"
-        },
-        "longitude": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "geometry",
-        "site-address"
       ]
     },
     "building-details": {
@@ -165,23 +180,49 @@
         "address-text"
       ]
     },
-    "contact-details": {
+    "applicant": {
       "type": "object",
       "properties": {
-        "email": {
+        "reference": {
           "type": "string"
         },
-        "phone-numbers": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/phone-number"
-          },
-          "minItems": 1
+        "person": {
+          "$ref": "#/definitions/person"
+        },
+        "company": {
+          "type": "string"
         }
       },
       "required": [
-        "email",
-        "phone-numbers"
+        "reference",
+        "person"
+      ]
+    },
+    "site-location": {
+      "type": "object",
+      "properties": {
+        "geometry": {
+          "type": "string"
+        },
+        "site-address": {
+          "$ref": "#/definitions/site-address"
+        },
+        "easting": {
+          "type": "number"
+        },
+        "northing": {
+          "type": "number"
+        },
+        "latitude": {
+          "type": "string"
+        },
+        "longitude": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "geometry",
+        "site-address"
       ]
     },
     "site-address": {
@@ -212,45 +253,34 @@
         "address-text"
       ]
     },
-    "phone-number": {
+    "applicant-details": {
       "type": "object",
       "properties": {
-        "number": {
-          "type": "string"
-        },
-        "contact-priority": {
-          "type": "string",
-          "enum": [
-            "primary",
-            "secondary"
-          ]
-        }
-      },
-      "required": []
-    },
-    "agent": {
-      "type": "object",
-      "properties": {
-        "reference": {
-          "type": "string"
-        },
-        "person": {
-          "$ref": "#/definitions/person"
-        },
-        "company": {
-          "type": "string"
-        },
-        "user-role": {
-          "type": "string",
-          "enum": [
-            "agent",
-            "proxy"
-          ]
+        "applicants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/applicant"
+          },
+          "minItems": 1
         }
       },
       "required": [
-        "reference",
-        "person"
+        "applicants"
+      ]
+    },
+    "checklist": {
+      "type": "object",
+      "properties": {
+        "national-req-types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "national-req-types"
       ]
     },
     "declaration": {
@@ -272,6 +302,128 @@
         "declaration-date"
       ]
     },
+    "proposed-building": {
+      "type": "object",
+      "properties": {
+        "development-operation-types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "new-build",
+              "extension",
+              "alteration"
+            ]
+          },
+          "minItems": 1
+        },
+        "proposed-building-details": {
+          "$ref": "#/definitions/building-details"
+        },
+        "building-wall-materials": {
+          "type": "string"
+        },
+        "building-wall-colour": {
+          "type": "string"
+        },
+        "building-roof-materials": {
+          "type": "string"
+        },
+        "building-roof-colour": {
+          "type": "string"
+        },
+        "has-agri-building-2-yrs": {
+          "type": "boolean"
+        },
+        "agri-building-area": {
+          "type": "number"
+        },
+        "agri-building-distance": {
+          "type": "number"
+        },
+        "house-livestock": {
+          "type": "boolean"
+        },
+        "livestock-building-400m": {
+          "type": "boolean"
+        },
+        "exceeds-threshold": {
+          "type": "boolean"
+        },
+        "related-work-distance": {
+          "type": "boolean"
+        },
+        "engineering-operations-threshold": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "not-applicable"
+          ]
+        },
+        "within-scheduled-monument": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "development-operation-types",
+        "proposed-building-details",
+        "building-wall-materials",
+        "building-wall-colour",
+        "building-roof-materials",
+        "building-roof-colour",
+        "has-agri-building-2-yrs",
+        "house-livestock",
+        "exceeds-threshold",
+        "related-work-distance",
+        "engineering-operations-threshold",
+        "within-scheduled-monument"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "has-agri-building-2-yrs": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "agri-building-area"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "has-agri-building-2-yrs": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "agri-building-distance"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "house-livestock": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "livestock-building-400m"
+            ]
+          }
+        }
+      ]
+    },
     "applicant-contact": {
       "type": "object",
       "properties": {
@@ -287,19 +439,19 @@
         "contact-details"
       ]
     },
-    "agent-contact": {
+    "site-details": {
       "type": "object",
       "properties": {
-        "agent-reference": {
-          "type": "string"
-        },
-        "contact-details": {
-          "$ref": "#/definitions/contact-details"
+        "site-locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/site-location"
+          },
+          "minItems": 1
         }
       },
       "required": [
-        "agent-reference",
-        "contact-details"
+        "site-locations"
       ]
     },
     "agri-forest-dev-elig": {
@@ -447,6 +599,21 @@
         }
       ]
     },
+    "agent-contact": {
+      "type": "object",
+      "properties": {
+        "agent-reference": {
+          "type": "string"
+        },
+        "contact-details": {
+          "$ref": "#/definitions/contact-details"
+        }
+      },
+      "required": [
+        "agent-reference",
+        "contact-details"
+      ]
+    },
     "agent-details": {
       "type": "object",
       "properties": {
@@ -455,173 +622,6 @@
         }
       },
       "required": []
-    },
-    "applicant-details": {
-      "type": "object",
-      "properties": {
-        "applicants": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/applicant"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "applicants"
-      ]
-    },
-    "checklist": {
-      "type": "object",
-      "properties": {
-        "national-req-types": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "national-req-types"
-      ]
-    },
-    "site-details": {
-      "type": "object",
-      "properties": {
-        "site-locations": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/site-location"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "site-locations"
-      ]
-    },
-    "proposed-building": {
-      "type": "object",
-      "properties": {
-        "development-operation-types": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "enum": [
-              "new-build",
-              "extension",
-              "alteration"
-            ]
-          },
-          "minItems": 1
-        },
-        "proposed-building-details": {
-          "$ref": "#/definitions/building-details"
-        },
-        "building-wall-materials": {
-          "type": "string"
-        },
-        "building-wall-colour": {
-          "type": "string"
-        },
-        "building-roof-materials": {
-          "type": "string"
-        },
-        "building-roof-colour": {
-          "type": "string"
-        },
-        "has-agri-building-2-yrs": {
-          "type": "boolean"
-        },
-        "agri-building-area": {
-          "type": "number"
-        },
-        "agri-building-distance": {
-          "type": "number"
-        },
-        "house-livestock": {
-          "type": "boolean"
-        },
-        "livestock-building-400m": {
-          "type": "boolean"
-        },
-        "exceeds-threshold": {
-          "type": "boolean"
-        },
-        "related-work-distance": {
-          "type": "boolean"
-        },
-        "engineering-operations-threshold": {
-          "type": "string",
-          "enum": [
-            "yes",
-            "no",
-            "not-applicable"
-          ]
-        },
-        "within-scheduled-monument": {
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "development-operation-types",
-        "proposed-building-details",
-        "building-wall-materials",
-        "building-wall-colour",
-        "building-roof-materials",
-        "building-roof-colour",
-        "has-agri-building-2-yrs",
-        "house-livestock",
-        "exceeds-threshold",
-        "related-work-distance",
-        "engineering-operations-threshold",
-        "within-scheduled-monument"
-      ],
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "has-agri-building-2-yrs": {
-                "const": true
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "agri-building-area"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "has-agri-building-2-yrs": {
-                "const": true
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "agri-building-distance"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "house-livestock": {
-                "const": true
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "livestock-building-400m"
-            ]
-          }
-        }
-      ]
     },
     "submission-details": {
       "type": "object",
