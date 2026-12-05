@@ -69,15 +69,19 @@ Current V1 boundary:
 
 - works against the installed canonical snapshot or an explicit local checkout
 - evaluates codelist applicability from usage data using selection context
-- evaluates field `applies-if` only for `application-type` conditions, including those inside `all` groups
+- evaluates field `applies-if` only for `application-type` conditions, including those inside nested `all` and `any` groups
 - preserves the complete `applies-if` rule for consumers; `applies=True` means the application-type conditions allow the field, not that any answer conditions have been satisfied
 - exposes `required-if` as raw rule data and does not execute answer-dependent rules
 
 ## Application field inheritance
 
+Application authors should not repeat inherited fields or modules unchanged. Declare only additions and deliberate field overrides in child definitions. See [Resolving application definitions](../documentation/application.md#resolving-application-definitions).
+
+The resolver handles repeated field references as replacements, allowing deliberate overrides. This behaviour does not require authors to redeclare inherited fields. `make checks` rejects unchanged inherited field repetitions and duplicate references within a local `fields` list.
+
 Single application definitions resolve application-level fields through `extends`, as well as modules. `application.items`, `field_usages` and `component_usages` include inherited fields; combined applications merge these effective items using their existing deduplication rules.
 
-For a single application, `application.resolved_fields` contains ordered `ApplicationField` records: `definition` preserves the effective authored entry (including omitted attributes), and `inherited_from` identifies its ancestor or is `None` for a locally authored entry. For example, `outline-some` inherits required `submission-details` from `outline`. Original authored tables remain unchanged.
+For a single application, `application.resolved_fields` contains ordered `ApplicationField` records: `definition` preserves the effective authored entry (including omitted attributes), and `inherited_from` identifies its ancestor or is `None` for a locally authored entry. For example, `outline-some` inherits required `submission-details` and optional `additional-data` from `outline`. Original authored tables remain unchanged.
 
 Parents are visited in declared order before local fields. A repeated reference replaces the whole entry without moving its position; an omitted attribute in a child replacement does not inherit that attribute from the parent entry. Shared ancestors are visited once per resolution and cyclic revisits are skipped, preserving the previous viewer traversal. Missing parents are skipped. These traversal rules prevent recursion but do not validate malformed inheritance graphs.
 
@@ -531,7 +535,7 @@ Current behaviour:
 
 - merges static override attributes from the field usage on top of the canonical field definition
 - returns `required-if` as raw rule data
-- evaluates `applies-if` only for `application-type` conditions, including those inside `all` groups
+- evaluates `applies-if` only for `application-type` conditions, including those inside nested `all` and `any` groups
 - preserves answer conditions without evaluating them; consumers must evaluate these before treating the field as in scope
 - returns a resolved field even when it does not apply, with `applies=False`
 
@@ -774,3 +778,5 @@ Expected next additions include:
 Resolved fields and raw `FieldUsage` objects expose `has_fixed_value` and `fixed_value`. Check `has_fixed_value` rather than the truthiness of `fixed_value`: `False` is a valid fixed value. The constraint does not provide a default or change requiredness.
 
 Answer-based `applies-if` rules, including `operator: empty`, remain available in the resolved rule metadata. The package does not evaluate submitted answers or enforce fixed values against a payload; consumers must do so. See [module attributes](../documentation/module.md) and [co-constraints](../documentation/co-constraints.md).
+
+For `applies-if.any`, a field remains available if any application-type branch matches or an answer branch could match. Answer branches remain unresolved until a consumer evaluates the submitted payload.
