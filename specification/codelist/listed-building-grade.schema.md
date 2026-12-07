@@ -17,5 +17,5 @@ name: Listed building grade
 notes:
 organisation: government-organisation:D1342
 plural: Listed building grades
-source: https://dataset-editor.planning.data.gov.uk/dataset/listed-building-grade.csv
+source: https://files.planning.data.gov.uk/dataset/listed-building-grade.csv
 ---
