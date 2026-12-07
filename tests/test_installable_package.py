@@ -849,11 +849,9 @@ def test_loaded_application_and_combination_include_inherited_fields(project_roo
     application = specification.application("outline-some")
     assert [(item.definition, item.inherited_from) for item in application.resolved_fields] == [
         ({"field": "submission-details", "required": True}, "outline"),
-        ({"field": "additional-data"}, None),
+        ({"field": "additional-data"}, "outline"),
     ]
-    assert specification.tables["application"]["outline-some"]["fields"] == [
-        {"field": "additional-data"}
-    ]
+    assert "fields" not in specification.tables["application"]["outline-some"]
     def refs(application):
         return [item.referenced_by_field.original.ref if isinstance(item, ComponentUsage) else item.original.ref for item in application.items]
     assert "submission-details" in refs(application)
@@ -956,3 +954,27 @@ def test_fixed_false_is_not_absence(project_root):
         for item in (resolved, raw):
             assert item.has_fixed_value is present
             assert item.fixed_value is value
+
+
+def test_child_applications_inherit_submission_fields_once(project_root):
+    specification = Specification.load(project_root)
+    children = {
+        ref: definition
+        for ref, definition in specification.tables["application"].items()
+        if definition.get("extends")
+    }
+    assert children
+    for ref, definition in children.items():
+        application = specification.application(ref)
+        fields = application.resolved_fields
+        references = [item.definition["field"] for item in fields]
+        assert len(references) == len(set(references)), ref
+        for field_ref in ("submission-details", "additional-data"):
+            assert references.count(field_ref) == 1, ref
+            usage = next(item for item in fields if item.definition["field"] == field_ref)
+            assert usage.inherited_from == definition["extends"], ref
+            assert not any(item["field"] == field_ref for item in definition.get("fields", [])), ref
+        submission = next(item for item in fields if item.definition["field"] == "submission-details")
+        additional = next(item for item in fields if item.definition["field"] == "additional-data")
+        assert submission.definition["required"] is True, ref
+        assert not additional.definition.get("required", False), ref

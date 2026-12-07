@@ -16,6 +16,8 @@ The [application type examples](../specification/example/application-type/) curr
 
 ## Application schemas and combined applications
 
+Resolve application inheritance before generating a JSON Schema. Build the schema’s top-level properties from the resolved fields and modules, including those inherited through `extends`. A field does not need to appear in the child’s source file to appear in its generated schema. Follow [Resolving application definitions](application.md#resolving-application-definitions).
+
 The generator produces one self-contained JSON Schema for each authored application type. Each schema describes that type's resolved fields and modules. It sets `additionalProperties: false` at the payload root, so unknown top-level names fail validation. The optional `additional-data` field is a defined top-level property whose object contents remain open. The checked-in generated schemas must be rebuilt to reflect this change. See [Applications](application.md) for the submission rule.
 
 A combined application is derived from an approved combination of member application types. Its payload contains the merged fields and modules of those types. Do not validate the entire combined payload separately against each member's JSON Schema: each closed schema would reject fields or modules belonging only to the other member. The package can [resolve a combined application definition](../planning_application_specification/README.md#combined-applications), but the current generator does not publish a combined JSON Schema. A validator needs a schema or equivalent validation contract built from that resolved combination.
@@ -56,8 +58,7 @@ Application (hh, full, lbc, etc.)
 
 #### 1. **Applications** (`specification/application/*.schema.md`)
 - Define application types (householder, full planning, listed building consent, etc.)
-- Include submission-level fields, such as `submission-details` and optional `additional-data`
-- Reference modules for specific functional areas
+- Declare submission-level fields and modules directly, or inherit them from a parent application through `extends`
 - Include application-specific metadata (legislation, synonyms, dates)
 
 #### 2. **Modules** (`specification/module/*.schema.md`) 

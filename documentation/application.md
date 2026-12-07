@@ -42,16 +42,35 @@ Every application includes the `submission-details` field for information about 
 
 ## Resolving application definitions
 
-Some application definitions extend a broader parent application. For example, `outline-some` extends `outline`.
+An application definition can use `extends` to inherit fields and modules from a parent application. The child should list only additional fields and modules, or deliberate field overrides. Do not repeat an inherited entry unchanged.
 
-When building or validating a payload for a concrete application type, resolve the application definition before deciding the expected payload shape:
+Before constructing or validating an application payload, resolve its definition:
 
-* start with the parent application's `fields` and `modules`
-* add the child application's `fields` and `modules`
-* de-duplicate repeated references
-* treat the resulting field and module references as top-level payload properties
+1. Resolve the parent application, including any ancestors. Where there are multiple parents, visit them in declared order.
+2. Start with its resolved fields and modules.
+3. Add the child's fields and modules, keeping one entry per reference.
+4. Where the child deliberately overrides a field, replace the whole inherited field entry. Attributes omitted from the replacement are not retained from the parent entry.
 
-For `outline-some`, this means the payload includes the inherited `submission-details` and `additional-data` fields and inherited outline modules, plus the additional modules listed on `outline-some`.
+The resulting field and module references define the top-level payload properties.
+
+These excerpts show how inheritance works:
+
+```yaml
+# Parent definition
+application: prior-approval
+fields:
+  - field: submission-details
+    required: true
+  - field: additional-data
+---
+# Child definition
+application: pa-storey
+extends: prior-approval
+modules:
+  - module: desc-work-impacts-risks
+```
+
+`pa-storey` inherits both fields without declaring them locally. Its resolved definition also includes the parent's modules and the additional modules declared by the child. Omit `fields` when there are no local additions or overrides.
 
 The resulting JSON payload is keyed by field or module reference. Current application definitions set `allow-additional-properties: false`: an unknown top-level name fails validation, including the old `additional-properties` name. Do not enable unrestricted top-level properties to accommodate local or supplier data. Any exception would need its own reason and review.
 
@@ -64,8 +83,9 @@ The defined `additional-data` field is optional. Use it only when information ou
 * `description`
 * `synonyms` - other names used for the application type
 * `legislation` - provides a link for legal context
-* `fields[]` - list of top-level field references, including required `submission-details` and optional `additional-data`
-* `modules` - a list of modules an applicant needs to complete
+* `extends` - parent application reference, or ordered list of parent references, from which fields and modules are inherited
+* `fields[]` - locally declared top-level fields: additions or deliberate overrides of inherited fields
+* `modules` - locally declared modules, added to those inherited from the parent
 * `allow-additional-properties` - whether unknown top-level properties are allowed; current application definitions set this to `false`
 * `entry-date`
 * `end-date` - for deprecating applications
@@ -81,7 +101,6 @@ With the field and modules definitions defined elsewhere.
   * Modules define reusable form sections — where and when that data is collected in an application.
   * The two work together: fields define structure, modules define context.
 * Should the definition include other details that could be useful for submission and back-office systems, such as, details of the expected turn around times, so that these are also codified?
-* how to handle `sub-types`. One option to handle them the same as applications. So for outline applications we'd have 2 application definitions: outline-all and outline-some that define the modules required for each. An alternative is to define an outline application  and use `extend` or `inheritance` to define the application
 
 ### Examples
 
@@ -127,7 +146,8 @@ allow-additional-properties: false
 ### Validation rules for application definitions
 
 * the resolved application must include required `submission-details`
-* current application definitions include optional `additional-data` and set `allow-additional-properties: false`
+* the resolved application must include optional `additional-data`; current application definitions set `allow-additional-properties: false`
+* `make checks` rejects repeated field references within a local `fields` list and local entries identical to their resolved inherited entry; a different entry for the same inherited reference is allowed as an override
 * each `field` of `fields` must be defined in the set of specification fields
 * the resolved application must contain the modules required for that application type; a child may inherit them from its parent
 * each `module` must be defined in the list of modules
