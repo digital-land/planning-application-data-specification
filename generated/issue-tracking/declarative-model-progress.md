@@ -1,8 +1,8 @@
 # Specification summary
 
-- **Applications**: 36
+- **Applications**: 37
 - **Modules**: 108
-- **Fields**: 600
+- **Fields**: 601
 - **Components**: 58
 - **Codelists**: 56
 - **Datasets**: 9

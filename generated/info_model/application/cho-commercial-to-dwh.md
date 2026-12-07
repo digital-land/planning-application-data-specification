@@ -262,7 +262,7 @@ Checking whether all the requirements of the form have been met, such as proof o
 
 ## Commercial building change-of-use works and impacts
 
-Proposed development, dwellinghouse changes, impacts and risks for changes of use of commercial buildings to dwellinghouses or mixed use including flats.
+Proposed development, dwellinghouse changes, impacts and risks for changes of use of commercial buildings, including specified sui generis uses, to dwellinghouses or mixed use including flats.
 
 **Commercial building change-of-use works and impacts module**
 
@@ -270,7 +270,7 @@ Proposed development, dwellinghouse changes, impacts and risks for changes of us
 | --- | --- | --- | --- | --- |
 | proposal-description | Proposal description | Description of the proposed development, including details of any dwellinghouses and other works proposed. | MUST |  |
 | natural-light-details | Natural light details | Details of the provision of adequate natural light in all habitable rooms of the proposed dwellinghouses. | MUST |  |
-| net-dwellings-increase | Net increase in dwellings | The number of dwellinghouses proposed by the development minus the number of dwellinghouses in the existing building. | MUST |  |
+| net-dwellings-increase | Net increase in dwellings | Net increase in dwellinghouses, using the comparison specified below for the application type. | MUST |  |
 | transport-impacts | Transport impacts | Details of transport impacts from the proposed development and how they will be mitigated, particularly to ensure safe site access. | MUST |  |
 | contamination-risks | Contamination risks | Details of contamination risks associated with the proposed development and how they will be mitigated. | MUST |  |
 | flooding-risks | Flooding risks | Details of flooding risks associated with the proposed development and how they will be mitigated. | MUST | For Class Q applications, this question carries a conditional requirement for a flood risk assessment document, specified in the cho-agri-to-dwh application definition. That condition concerns the document, not whether the flooding-risk narrative is required. Section 7 does not collect structured answers establishing the trigger facts. |
@@ -282,6 +282,7 @@ Proposed development, dwellinghouse changes, impacts and risks for changes of us
 
 **Validation rules**
 
+- For cho-sui-to-dwh, launderette-loss-impacts must be provided if the building’s current use is a launderette.
 - A site-specific flood risk assessment in submission-details.documents is required if the site is in Flood Zone 2 or 3 or an area with critical drainage problems.
 
 ## Declaration
