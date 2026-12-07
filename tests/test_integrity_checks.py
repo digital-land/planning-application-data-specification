@@ -2499,3 +2499,49 @@ def test_fixed_values_match_scalar_field(datatype, value, cardinality, expected)
     fields = {"answer": {"datatype": datatype, "cardinality": cardinality}}
     modules = {"example": {"fields": [{"field": "answer", "fixed-value": value}]}}
     assert module_checks.check_fixed_values(modules, fields) is expected
+
+
+@pytest.mark.parametrize("transitive", [False, True])
+def test_application_rejects_unchanged_inherited_field(transitive, capsys):
+    entry = {"field": "additional-data"}
+    applications = {
+        "base": {"fields": [entry]},
+        "middle": {"extends": "base"},
+        "child": {"extends": "middle" if transitive else "base", "fields": [dict(entry)]},
+    }
+    assert not application_checks.check_application_field_duplicates(applications)
+    output = capsys.readouterr().out
+    assert "child" in output
+    assert "additional-data" in output
+    assert "from 'base'" in output
+    assert "remove the local declaration" in output
+
+
+@pytest.mark.parametrize("replacement", [{"field": "a"}, {"field": "a", "required": False}])
+def test_application_allows_inherited_field_override(replacement):
+    applications = {
+        "base": {"fields": [{"field": "a", "required": True}]},
+        "child": {"extends": "base", "fields": [replacement]},
+    }
+    assert application_checks.check_application_field_duplicates(applications)
+
+
+@pytest.mark.parametrize("second", [{"field": "a"}, {"field": "a", "required": True}])
+def test_application_rejects_duplicate_local_field(second, capsys):
+    assert not application_checks.check_application_field_duplicates(
+        {"child": {"fields": [{"field": "a"}, second]}}
+    )
+    assert "duplicate field 'a' in local fields list" in capsys.readouterr().out
+
+
+def test_application_duplicate_check_uses_effective_parent_precedence(capsys):
+    applications = {
+        "base": {"fields": [{"field": "a", "required": True}]},
+        "first": {"extends": "base"},
+        "second": {"extends": "base", "fields": [{"field": "a", "required": False}]},
+        "child": {"extends": ["first", "second"], "fields": [{"field": "a", "required": False}]},
+    }
+    assert not application_checks.check_application_field_duplicates(applications)
+    assert "from 'second'" in capsys.readouterr().out
+    applications["child"]["fields"] = [{"field": "a", "required": True}]
+    assert application_checks.check_application_field_duplicates(applications)
