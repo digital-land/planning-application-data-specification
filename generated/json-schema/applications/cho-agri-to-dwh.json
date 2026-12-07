@@ -74,25 +74,6 @@
     "submission-details"
   ],
   "definitions": {
-    "contact-details": {
-      "type": "object",
-      "properties": {
-        "email": {
-          "type": "string"
-        },
-        "phone-numbers": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/phone-number"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "email",
-        "phone-numbers"
-      ]
-    },
     "applicant": {
       "type": "object",
       "properties": {
@@ -106,6 +87,33 @@
       "required": [
         "reference",
         "person"
+      ]
+    },
+    "site-location": {
+      "type": "object",
+      "properties": {
+        "geometry": {
+          "type": "string"
+        },
+        "site-address": {
+          "$ref": "#/definitions/site-address"
+        },
+        "easting": {
+          "type": "number"
+        },
+        "northing": {
+          "type": "number"
+        },
+        "latitude": {
+          "type": "string"
+        },
+        "longitude": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "geometry",
+        "site-address"
       ]
     },
     "person": {
@@ -147,58 +155,6 @@
         "address-text"
       ]
     },
-    "agent": {
-      "type": "object",
-      "properties": {
-        "reference": {
-          "type": "string"
-        },
-        "person": {
-          "$ref": "#/definitions/person"
-        },
-        "company": {
-          "type": "string"
-        },
-        "user-role": {
-          "type": "string",
-          "enum": [
-            "agent",
-            "proxy"
-          ]
-        }
-      },
-      "required": [
-        "reference",
-        "person"
-      ]
-    },
-    "site-location": {
-      "type": "object",
-      "properties": {
-        "geometry": {
-          "type": "string"
-        },
-        "site-address": {
-          "$ref": "#/definitions/site-address"
-        },
-        "easting": {
-          "type": "number"
-        },
-        "northing": {
-          "type": "number"
-        },
-        "latitude": {
-          "type": "string"
-        },
-        "longitude": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "geometry",
-        "site-address"
-      ]
-    },
     "site-address": {
       "type": "object",
       "properties": {
@@ -227,6 +183,25 @@
         "address-text"
       ]
     },
+    "contact-details": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "phone-numbers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/phone-number"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "email",
+        "phone-numbers"
+      ]
+    },
     "phone-number": {
       "type": "object",
       "properties": {
@@ -243,36 +218,30 @@
       },
       "required": []
     },
-    "cls-q-current-unit-eligib": {
+    "agent": {
       "type": "object",
       "properties": {
-        "cls-q-unit-on-2023-07-24": {
-          "type": "boolean"
+        "reference": {
+          "type": "string"
         },
-        "cls-q-unit-10-years": {
+        "person": {
+          "$ref": "#/definitions/person"
+        },
+        "company": {
+          "type": "string"
+        },
+        "user-role": {
           "type": "string",
           "enum": [
-            "yes",
-            "no",
-            "not-applicable"
+            "agent",
+            "proxy"
           ]
         }
       },
       "required": [
-        "cls-q-unit-10-years"
-      ],
-      "if": {
-        "properties": {
-          "cls-q-eligib.cls-q-current-agri-unit": {
-            "const": true
-          }
-        }
-      },
-      "then": {
-        "required": [
-          "cls-q-unit-on-2023-07-24"
-        ]
-      }
+        "reference",
+        "person"
+      ]
     },
     "cls-q-dwelling-limits": {
       "type": "object",
@@ -297,6 +266,44 @@
         "floorspace"
       ]
     },
+    "cls-q-agri-tenancies": {
+      "type": "object",
+      "properties": {
+        "agricultural-tenants": {
+          "type": "boolean"
+        },
+        "tenancy-parties-consent": {
+          "type": "boolean"
+        },
+        "cls-q-tenancy-terminated": {
+          "type": "boolean"
+        },
+        "cls-q-agri-use-not-required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "agricultural-tenants",
+        "tenancy-parties-consent",
+        "cls-q-tenancy-terminated",
+        "cls-q-agri-use-not-required"
+      ]
+    },
+    "agent-contact": {
+      "type": "object",
+      "properties": {
+        "agent-reference": {
+          "type": "string"
+        },
+        "contact-details": {
+          "$ref": "#/definitions/contact-details"
+        }
+      },
+      "required": [
+        "agent-reference",
+        "contact-details"
+      ]
+    },
     "applicant-contact": {
       "type": "object",
       "properties": {
@@ -312,51 +319,68 @@
         "contact-details"
       ]
     },
-    "cls-q-works-impacts": {
+    "agent-details": {
       "type": "object",
       "properties": {
-        "proposal-description": {
-          "type": "string"
-        },
-        "natural-light-details": {
-          "type": "string"
-        },
-        "buildings-extended": {
+        "agent": {
+          "$ref": "#/definitions/agent"
+        }
+      },
+      "required": []
+    },
+    "cls-q-eligib": {
+      "type": "object",
+      "properties": {
+        "cls-q-current-agri-unit": {
           "type": "boolean"
         },
-        "impact-on-amenity": {
-          "type": "string"
-        },
-        "cls-q-building-works-required": {
+        "cls-q-agri-pd-10-years": {
           "type": "boolean"
         },
-        "design-details": {
-          "type": "string"
+        "cls-q-dimensions-exceeded": {
+          "type": "boolean"
         },
-        "transport-impacts": {
-          "type": "string"
+        "cls-q-extension-exceeded": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "not-applicable"
+          ]
         },
-        "noise-impacts": {
-          "type": "string"
+        "has-suitable-highway-access": {
+          "type": "boolean"
         },
-        "contamination-risks": {
-          "type": "string"
+        "cls-q-existing-space-capable": {
+          "type": "boolean"
         },
-        "flooding-risks": {
-          "type": "string"
+        "has-location-restriction": {
+          "type": "boolean"
         }
       },
       "required": [
-        "proposal-description",
-        "natural-light-details",
-        "buildings-extended",
-        "impact-on-amenity",
-        "cls-q-building-works-required",
-        "design-details",
-        "transport-impacts",
-        "noise-impacts",
-        "contamination-risks",
-        "flooding-risks"
+        "cls-q-current-agri-unit",
+        "cls-q-agri-pd-10-years",
+        "cls-q-dimensions-exceeded",
+        "cls-q-extension-exceeded",
+        "has-suitable-highway-access",
+        "cls-q-existing-space-capable",
+        "has-location-restriction"
+      ]
+    },
+    "checklist": {
+      "type": "object",
+      "properties": {
+        "national-req-types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "national-req-types"
       ]
     },
     "cls-q-former-unit-eligib": {
@@ -411,97 +435,50 @@
         }
       ]
     },
-    "agent-contact": {
+    "cls-q-current-unit-eligib": {
       "type": "object",
       "properties": {
-        "agent-reference": {
-          "type": "string"
-        },
-        "contact-details": {
-          "$ref": "#/definitions/contact-details"
-        }
-      },
-      "required": [
-        "agent-reference",
-        "contact-details"
-      ]
-    },
-    "cls-q-agri-tenancies": {
-      "type": "object",
-      "properties": {
-        "agricultural-tenants": {
+        "cls-q-unit-on-2023-07-24": {
           "type": "boolean"
         },
-        "tenancy-parties-consent": {
-          "type": "boolean"
-        },
-        "cls-q-tenancy-terminated": {
-          "type": "boolean"
-        },
-        "cls-q-agri-use-not-required": {
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "agricultural-tenants",
-        "tenancy-parties-consent",
-        "cls-q-tenancy-terminated",
-        "cls-q-agri-use-not-required"
-      ]
-    },
-    "checklist": {
-      "type": "object",
-      "properties": {
-        "national-req-types": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "national-req-types"
-      ]
-    },
-    "cls-q-eligib": {
-      "type": "object",
-      "properties": {
-        "cls-q-current-agri-unit": {
-          "type": "boolean"
-        },
-        "cls-q-agri-pd-10-years": {
-          "type": "boolean"
-        },
-        "cls-q-dimensions-exceeded": {
-          "type": "boolean"
-        },
-        "cls-q-extension-exceeded": {
+        "cls-q-unit-10-years": {
           "type": "string",
           "enum": [
             "yes",
             "no",
             "not-applicable"
           ]
-        },
-        "has-suitable-highway-access": {
-          "type": "boolean"
-        },
-        "cls-q-existing-space-capable": {
-          "type": "boolean"
-        },
-        "has-location-restriction": {
-          "type": "boolean"
         }
       },
       "required": [
-        "cls-q-current-agri-unit",
-        "cls-q-agri-pd-10-years",
-        "cls-q-dimensions-exceeded",
-        "cls-q-extension-exceeded",
-        "has-suitable-highway-access",
-        "cls-q-existing-space-capable",
-        "has-location-restriction"
+        "cls-q-unit-10-years"
+      ],
+      "if": {
+        "properties": {
+          "cls-q-eligib.cls-q-current-agri-unit": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "cls-q-unit-on-2023-07-24"
+        ]
+      }
+    },
+    "applicant-details": {
+      "type": "object",
+      "properties": {
+        "applicants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/applicant"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "applicants"
       ]
     },
     "site-details": {
@@ -518,11 +495,6 @@
       "required": [
         "site-locations"
       ]
-    },
-    "conflict-of-interest": {
-      "type": "object",
-      "properties": {},
-      "required": []
     },
     "declaration": {
       "type": "object",
@@ -543,29 +515,57 @@
         "declaration-date"
       ]
     },
-    "applicant-details": {
+    "conflict-of-interest": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "cls-q-works-impacts": {
       "type": "object",
       "properties": {
-        "applicants": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/applicant"
-          },
-          "minItems": 1
+        "proposal-description": {
+          "type": "string"
+        },
+        "natural-light-details": {
+          "type": "string"
+        },
+        "buildings-extended": {
+          "type": "boolean"
+        },
+        "impact-on-amenity": {
+          "type": "string"
+        },
+        "cls-q-building-works-required": {
+          "type": "boolean"
+        },
+        "design-details": {
+          "type": "string"
+        },
+        "transport-impacts": {
+          "type": "string"
+        },
+        "noise-impacts": {
+          "type": "string"
+        },
+        "contamination-risks": {
+          "type": "string"
+        },
+        "flooding-risks": {
+          "type": "string"
         }
       },
       "required": [
-        "applicants"
+        "proposal-description",
+        "natural-light-details",
+        "buildings-extended",
+        "impact-on-amenity",
+        "cls-q-building-works-required",
+        "design-details",
+        "transport-impacts",
+        "noise-impacts",
+        "contamination-risks",
+        "flooding-risks"
       ]
-    },
-    "agent-details": {
-      "type": "object",
-      "properties": {
-        "agent": {
-          "$ref": "#/definitions/agent"
-        }
-      },
-      "required": []
     },
     "submission-details": {
       "type": "object",
@@ -1115,6 +1115,25 @@
         "documents"
       ]
     },
+    "fee": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "amount-paid": {
+          "type": "number"
+        },
+        "transactions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": []
+    },
     "document": {
       "type": "object",
       "properties": {
@@ -1211,25 +1230,6 @@
         "uploaded-date",
         "file"
       ]
-    },
-    "fee": {
-      "type": "object",
-      "properties": {
-        "amount": {
-          "type": "number"
-        },
-        "amount-paid": {
-          "type": "number"
-        },
-        "transactions": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1
-        }
-      },
-      "required": []
     },
     "file": {
       "type": "object",
