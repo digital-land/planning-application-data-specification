@@ -14,12 +14,11 @@ Prior approval for a change of use from Commercial, Business and Service use (Us
 * [Applicant contact details](#applicant-contact-details)
 * [Applicant details](#applicant-details)
 * [Checklist](#checklist)
-* [Conflict of interest](#conflict-of-interest)
+* [Commercial building change-of-use works and impacts](#commercial-building-change-of-use-works-and-impacts)
 * [Declaration](#declaration)
 * [Existing building premises](#existing-building-premises)
 * [Class MA current building and site eligibility](#class-ma-current-building-and-site-eligibility)
 * [Class MA proposed change eligibility](#class-ma-proposed-change-eligibility)
-* [Class MA proposed works and impacts](#class-ma-proposed-works-and-impacts)
 * [Site details](#site-details)
 
 ### Codelists
@@ -134,7 +133,7 @@ field | name | description | required | notes
 -- | -- | -- | -- | --
 reference | Reference | A unique reference for the data item | MUST | 
 person | Person{} | Detail to help identify a person | MUST | 
-company | Company | The name of a company (that the agent works for) | MAY | 
+company | Company | Name of the company or organisation that the agent represents or works for. | MAY | 
 user-role | User role | The role of the named individual. Agent or proxy | MAY | Select from the **user-role-type** enum
 
 
@@ -220,6 +219,7 @@ field | name | description | required | notes
 -- | -- | -- | -- | --
 reference | Reference | A unique reference for the data item | MUST | 
 person | Person{} | Detail to help identify a person | MUST | 
+company | Company | Name of the applicant's company or organisation. | MAY | 
 
 
 **Person obj component**
@@ -260,18 +260,29 @@ Checking whether all the requirements of the form have been met, such as proof o
 - All values must be from the national-requirement-type codelist
 - Values must be valid for the current application type
 
-## Conflict of interest
+## Commercial building change-of-use works and impacts
 
-Details of any conflict of interest that may exist between the applicant and planning authority.
+Proposed development, dwellinghouse changes, impacts and risks for changes of use of commercial buildings to dwellinghouses or mixed use including flats.
 
-**Conflict of interest module**
+**Commercial building change-of-use works and impacts module**
 
 | reference | name | description | requirement | notes |
 | --- | --- | --- | --- | --- |
+| proposal-description | Proposal description | Description of the proposed development, including details of any dwellinghouses and other works proposed. | MUST |  |
+| natural-light-details | Natural light details | Details of the provision of adequate natural light in all habitable rooms of the proposed dwellinghouses. | MUST |  |
+| net-dwellings-increase | Net increase in dwellings | The number of dwellinghouses proposed by the development minus the number of dwellinghouses in the existing building. | MUST |  |
+| transport-impacts | Transport impacts | Details of transport impacts from the proposed development and how they will be mitigated, particularly to ensure safe site access. | MUST |  |
+| contamination-risks | Contamination risks | Details of contamination risks associated with the proposed development and how they will be mitigated. | MUST |  |
+| flooding-risks | Flooding risks | Details of flooding risks associated with the proposed development and how they will be mitigated. | MUST | For Class Q applications, this question carries a conditional requirement for a flood risk assessment document, specified in the cho-agri-to-dwh application definition. That condition concerns the document, not whether the flooding-risk narrative is required. Section 7 does not collect structured answers establishing the trigger facts. |
+| commercial-noise-impacts | Commercial noise impacts | Details of the impacts of noise from commercial premises on the intended occupiers of the proposed dwellinghouses and how they will be mitigated. | MUST |  |
+| fire-safety-impacts | Fire safety impacts | Details of fire safety impacts on the intended occupants of the building. | MAY |  |
+| conservation-area-impacts | Conservation area impacts | Details of the impacts of the proposed change of use on the character or sustainability of the conservation area and how they will be mitigated. | MAY |  |
+| industrial-area-impacts | Industrial area impacts | Details of impacts on intended occupiers from introducing residential use into an area used for general or heavy industry, waste management, storage and distribution or a mix of these uses, and how they will be mitigated. | MAY |  |
+| local-service-loss-impacts | Local service loss impacts | Details of impacts on local service provision from the loss of a registered nursery or health centre through the proposed development and how they will be mitigated. | MAY |  |
 
 **Validation rules**
 
-- person-reference must equal an `applicant-details.applicants.reference` or an `applicant-details.agent.reference`
+- A site-specific flood risk assessment in submission-details.documents is required if the site is in Flood Zone 2 or 3 or an area with critical drainage problems.
 
 ## Declaration
 
@@ -288,9 +299,10 @@ Signed and dated verification of the application's accuracy.
 
 **Validation rules**
 
-- person-reference must equal an `applicant-details.applicants.reference` or an `applicant-details.agent.reference`
+- person-reference must equal an `applicant-details.applicants.reference` or an `agent-details.agent.reference`
 - declaration-date must be in YYYY-MM-DD format
 - declaration-date must not be in the future
+- declaration-date must not be before the date of any relevant pre-application application.
 - declaration-confirmed must be `true` for a submission to be valid
 
 ## Existing building premises
@@ -349,28 +361,6 @@ Article 4 restrictions, space standards and continued residential use for a prop
 | article-4-restriction | Article 4 restriction | Whether an Article 4 direction is or was in place that removed the relevant permitted development rights for the proposed change of use. | MUST | Select from the **yes-no-not-applicable** enum. The Class MA source form advises applicants answering Yes not to continue with this application route and to seek advice from the local planning authority. |
 | meets-space-standard | Meets space standard | Whether all proposed new dwellinghouses have gross internal floor areas of at least 37 square metres and comply with the nationally described space standard. | MUST | The Class MA source form advises applicants answering No not to continue with this application route and to seek advice from the local planning authority. |
 | dwellinghouse-use | Dwellinghouse use | Whether every dwellinghouse in the building will remain in Use Class C3 following the change of use, with no other use except purposes ancillary to its use as a dwellinghouse. | MUST |  |
-
-
-
-## Class MA proposed works and impacts
-
-The proposed development, net increase in dwellinghouses and impacts and risks associated with a Class MA change of use to dwellinghouses.
-
-**Class MA proposed works and impacts module**
-
-| reference | name | description | requirement | notes |
-| --- | --- | --- | --- | --- |
-| proposal-description | Proposal description | Description of the proposed development, including details of any dwellinghouses and other works proposed. | MUST |  |
-| natural-light-details | Natural light details | Details of the provision of adequate natural light in all habitable rooms of the proposed dwellinghouses. | MUST |  |
-| net-dwellings-increase | Net increase in dwellings | The number of dwellinghouses proposed by the development minus the number of dwellinghouses in the existing building. | MUST |  |
-| transport-impacts | Transport impacts | Details of transport impacts from the proposed development and how they will be mitigated, particularly to ensure safe site access. | MUST |  |
-| contamination-risks | Contamination risks | Details of contamination risks associated with the proposed development and how they will be mitigated. | MUST |  |
-| flooding-risks | Flooding risks | Details of flooding risks associated with the proposed development and how they will be mitigated. | MUST | For Class Q applications, this question carries a conditional requirement for a flood risk assessment document, specified in the cho-agri-to-dwh application definition. That condition concerns the document, not whether the flooding-risk narrative is required. Section 7 does not collect structured answers establishing the trigger facts. |
-| commercial-noise-impacts | Commercial noise impacts | Details of the impacts of noise from commercial premises on the intended occupiers of the proposed dwellinghouses and how they will be mitigated. | MUST |  |
-| fire-safety-impacts | Fire safety impacts | Details of fire safety impacts on the intended occupants of the building. | MAY |  |
-| conservation-area-impacts | Conservation area impacts | Details of the impacts of the proposed change of use on the character or sustainability of the conservation area and how they will be mitigated. | MAY |  |
-| industrial-area-impacts | Industrial area impacts | Details of impacts on intended occupiers from introducing residential use into an area used for general or heavy industry, waste management, storage and distribution or a mix of these uses, and how they will be mitigated. | MAY |  |
-| local-service-loss-impacts | Local service loss impacts | Details of impacts on local service provision from the loss of a registered nursery or health centre through the proposed development and how they will be mitigated. | MAY |  |
 
 
 
